@@ -70,6 +70,33 @@
             transition: border-color 0.2s;
         }
         input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            padding: 8px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: var(--text-main);
+            margin-bottom: 0;
+            user-select: none;
+        }
+        .checkbox-item:hover { border-color: var(--accent); }
+        .checkbox-item input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            margin: 0;
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
         .row { display: flex; gap: 12px; }
         .row .form-group { flex: 1; }
         .preview-box {
@@ -114,14 +141,20 @@
         <span class="badge">TECHNICAL SUPPORT</span>
     </div>
 
-    <div class="row">
-        <div class="form-group">
-            <label>Tanggal</label>
-            <input type="date" id="tanggal">
-        </div>
-        <div class="form-group">
-            <label>Teknisi</label>
-            <input type="text" id="teknisi" value="Irwan Setiawan" placeholder="Nama teknisi">
+    <div class="form-group">
+        <label>Tanggal</label>
+        <input type="date" id="tanggal">
+    </div>
+
+    <div class="form-group">
+        <label>Teknisi (Bisa pilih lebih dari satu)</label>
+        <div class="checkbox-grid" id="teknisi-group">
+            <label class="checkbox-item"><input type="checkbox" name="teknisi" value="Irwan" checked> Irwan</label>
+            <label class="checkbox-item"><input type="checkbox" name="teknisi" value="Holil"> Holil</label>
+            <label class="checkbox-item"><input type="checkbox" name="teknisi" value="Hasan"> Hasan</label>
+            <label class="checkbox-item"><input type="checkbox" name="teknisi" value="Reffi"> Reffi</label>
+            <label class="checkbox-item"><input type="checkbox" name="teknisi" value="Rio"> Rio</label>
+            <label class="checkbox-item"><input type="checkbox" name="teknisi" value="Muza"> Muza</label>
         </div>
     </div>
 
@@ -210,7 +243,9 @@
 
     function generateText() {
         const tgl = formatTanggalCustom(document.getElementById('tanggal').value);
-        const teknisi = document.getElementById('teknisi').value.trim();
+        const teknisiList = Array.from(document.querySelectorAll('input[name="teknisi"]:checked'))
+                                 .map(cb => cb.value);
+        const teknisi = teknisiList.join(', ');
         const pelanggan = document.getElementById('pelanggan').value.trim();
         const alamat = document.getElementById('alamat').value.trim();
         const bsc = document.getElementById('bsc').value;
@@ -239,7 +274,7 @@
         document.getElementById('preview').textContent = generateText();
     }
 
-    // Event listener untuk live preview real-time (termasuk perubahan dropdown)
+    // Event listener untuk live preview real-time (termasuk checkbox dan dropdown)
     document.querySelectorAll('input, select, textarea').forEach(el => {
         el.addEventListener('input', updatePreview);
         el.addEventListener('change', updatePreview);
