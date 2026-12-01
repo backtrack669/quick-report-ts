@@ -300,7 +300,13 @@
 
     function sendWA() {
         const text = encodeURIComponent(generateText());
-        window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');
+        const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+        if (isMobile) {
+            window.location.href = `whatsapp://send?text=${text}`;
+        } else {
+            window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');
+        }
     }
 
     // Jalankan preview awal
