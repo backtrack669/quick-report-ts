@@ -24,3 +24,288 @@
             display: flex;
             justify-content: center;
         }
+        .container {
+            width: 100%;
+            max-width: 560px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+        .header {
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .header h2 { margin: 0; font-size: 1.2rem; letter-spacing: 0.5px; }
+        .badge {
+            background: rgba(251, 95, 8, 0.15);
+            color: var(--accent);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .form-group { margin-bottom: 14px; }
+        label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+        input, select, textarea {
+            width: 100%;
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            padding: 8px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: var(--text-main);
+            margin-bottom: 0;
+            user-select: none;
+        }
+        .checkbox-item:hover { border-color: var(--accent); }
+        .checkbox-item input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            margin: 0;
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
+        .row { display: flex; gap: 12px; }
+        .row .form-group { flex: 1; }
+        .preview-box {
+            background: #111318;
+            border: 1px dashed var(--border);
+            border-radius: 8px;
+            padding: 14px;
+            margin-top: 8px;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.85rem;
+            white-space: pre-wrap;
+            color: #d1d5db;
+            line-height: 1.45;
+            overflow-x: auto;
+        }
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+        }
+        button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-wa { background: var(--accent); color: #fff; }
+        .btn-wa:hover { background: var(--accent-hover); }
+        .btn-copy { background: var(--input-bg); color: var(--text-main); border: 1px solid var(--border); }
+        .btn-copy:hover { background: #2c313c; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h2>QUICK REPORT</h2>
+        <span class="badge">TECHNICAL SUPPORT</span>
+    </div>
+
+    <div class="form-group">
+        <label>Tanggal</label>
+        <input type="date" id="tanggal">
+    </div>
+
+    <div class="form-group">
+        <label>Teknisi (Bisa pilih lebih dari satu)</label>
+        <div class="checkbox-grid" id="teknisi-group">
+            <label class="checkbox-item"><input type="checkbox" name="teknisi" value="Irwan" checked> Irwan</label>
+            <label class="checkbox-item"><input type="checkbox" name="teknisi" value="Holil"> Holil</label>
+            <label class="checkbox-item"><input type="checkbox" name="teknisi" value="Hasan"> Hasan</label>
+            <label class="checkbox-item"><input type="checkbox" name="teknisi" value="Reffi"> Reffi</label>
+            <label class="checkbox-item"><input type="checkbox" name="teknisi" value="Rio"> Rio</label>
+            <label class="checkbox-item"><input type="checkbox" name="teknisi" value="Muza"> Muza</label>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Nama Pelanggan</label>
+        <input type="text" id="pelanggan" placeholder="Contoh: RS Mata Provinsi NTB / Bapelkes">
+    </div>
+
+    <div class="form-group">
+        <label>Alamat</label>
+        <input type="text" id="alamat" placeholder="Contoh: Jl. Harimau No. 1, Mataram">
+    </div>
+
+    <div class="form-group">
+        <label>BSC / BTS</label>
+        <select id="bsc">
+            <option value="">-- Pilih BSC / BTS --</option>
+            <option value="BSC Nutana">BSC Nutana</option>
+            <option value="BSC Pemenang">BSC Pemenang</option>
+            <option value="BSC Praya">BSC Praya</option>
+            <option value="BTS Kuta">BTS Kuta</option>
+            <option value="BTS Trawangan">BTS Trawangan</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Activity</label>
+        <select id="activity">
+            <option value="">-- Pilih Activity --</option>
+            <option value="Instalasi VAS">Instalasi VAS</option>
+            <option value="Instalasi FO">Instalasi FO</option>
+            <option value="Maintenance VAS">Maintenance VAS</option>
+            <option value="Maintenance FO">Maintenance FO</option>
+            <option value="Reguler Visit">Reguler Visit</option>
+            <option value="Request Visit">Request Visit</option>
+            <option value="Dismantle">Dismantle</option>
+            <option value="Preventive BTS/BSC">Preventive BTS/BSC</option>
+            <option value="Preventive Infra">Preventive Infra</option>
+        </select>
+    </div>
+
+    <div class="row">
+        <div class="form-group">
+            <label>Jam Mulai</label>
+            <input type="time" id="jamMulai" value="09:00">
+        </div>
+        <div class="form-group">
+            <label>Jam Selesai</label>
+            <input type="time" id="jamSelesai" value="11:30">
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>Status</label>
+        <select id="status">
+            <option value="Done">Done</option>
+            <option value="On Progress">On Progress</option>
+            <option value="Pending">Pending</option>
+            <option value="Monitoring">Monitoring</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Keterangan</label>
+        <textarea id="keterangan" rows="2" placeholder="Detail pekerjaan, hasil redaman, atau kendala di lapangan..."></textarea>
+    </div>
+
+    <div class="form-group">
+        <label>Next Step</label>
+        <input type="text" id="nextStep" placeholder="Contoh: Monitoring kestabilan link / Selesai">
+    </div>
+
+    <label>Live Preview Output:</label>
+    <div class="preview-box" id="preview"></div>
+
+    <div class="btn-group">
+        <button class="btn-copy" onclick="copyReport()">Salin Teks</button>
+        <button class="btn-wa" onclick="sendWA()">Kirim WhatsApp</button>
+    </div>
+</div>
+
+<script>
+    const hariIndo = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+
+    // Set tanggal hari ini secara otomatis
+    const today = new Date();
+    document.getElementById('tanggal').value = today.toISOString().split('T')[0];
+
+    // Format menjadi: Senin 30-11-2026
+    function formatTanggalCustom(dateString) {
+        if (!dateString) return '-';
+        const [year, month, day] = dateString.split('-');
+        const dateObj = new Date(year, month - 1, day);
+        const namaHari = hariIndo[dateObj.getDay()];
+        return `${namaHari} ${day}-${month}-${year}`;
+    }
+
+    function generateText() {
+        const tgl = formatTanggalCustom(document.getElementById('tanggal').value);
+        const teknisiList = Array.from(document.querySelectorAll('input[name="teknisi"]:checked'))
+                                 .map(cb => cb.value);
+        const teknisi = teknisiList.join(', ');
+        const pelanggan = document.getElementById('pelanggan').value.trim();
+        const alamat = document.getElementById('alamat').value.trim();
+        const bsc = document.getElementById('bsc').value;
+        const activity = document.getElementById('activity').value;
+        const mulai = document.getElementById('jamMulai').value;
+        const selesai = document.getElementById('jamSelesai').value;
+        const status = document.getElementById('status').value;
+        const keterangan = document.getElementById('keterangan').value.trim();
+        const nextStep = document.getElementById('nextStep').value.trim();
+
+        return `==> QUICK REPORT <==\n` +
+               `${tgl}\n` +
+               `Teknisi\t\t: ${teknisi}\n` +
+               `Nama Pelanggan\t: ${pelanggan}\n` +
+               `Alamat\t\t: ${alamat}\n` +
+               `BSC/BTS\t\t: ${bsc}\n` +
+               `Activity\t\t: ${activity}\n` +
+               `Jam Mulai\t: ${mulai}\n` +
+               `Jam Selesai\t: ${selesai}\n` +
+               `Status\t\t: ${status}\n` +
+               `Keterangan\t: ${keterangan}\n` +
+               `Next Step\t: ${nextStep}`;
+    }
+
+    function updatePreview() {
+        document.getElementById('preview').textContent = generateText();
+    }
+
+    // Event listener untuk live preview real-time (termasuk checkbox dan dropdown)
+    document.querySelectorAll('input, select, textarea').forEach(el => {
+        el.addEventListener('input', updatePreview);
+        el.addEventListener('change', updatePreview);
+    });
+
+    function copyReport() {
+        const text = generateText();
+        navigator.clipboard.writeText(text).then(() => {
+            alert('Laporan berhasil disalin!');
+        });
+    }
+
+    function sendWA() {
+        const text = encodeURIComponent(generateText());
+        window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');
+    }
+
+    // Jalankan preview awal
+    updatePreview();
+</script>
+
+</body>
+</html>
