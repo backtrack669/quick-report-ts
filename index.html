@@ -137,7 +137,14 @@
 
     <div class="form-group">
         <label>BSC / BTS</label>
-        <input type="text" id="bsc" placeholder="Contoh: BSC Pemenang / BTS Kuta">
+        <select id="bsc">
+            <option value="">-- Pilih BSC / BTS --</option>
+            <option value="BSC Nutana">BSC Nutana</option>
+            <option value="BSC Pemenang">BSC Pemenang</option>
+            <option value="BSC Praya">BSC Praya</option>
+            <option value="BTS Kuta">BTS Kuta</option>
+            <option value="BTS Trawangan">BTS Trawangan</option>
+        </select>
     </div>
 
     <div class="form-group">
@@ -206,7 +213,7 @@
         const teknisi = document.getElementById('teknisi').value.trim();
         const pelanggan = document.getElementById('pelanggan').value.trim();
         const alamat = document.getElementById('alamat').value.trim();
-        const bsc = document.getElementById('bsc').value.trim();
+        const bsc = document.getElementById('bsc').value;
         const activity = document.getElementById('activity').value.trim();
         const mulai = document.getElementById('jamMulai').value;
         const selesai = document.getElementById('jamSelesai').value;
@@ -232,9 +239,10 @@
         document.getElementById('preview').textContent = generateText();
     }
 
-    // Event listener untuk live preview real-time
+    // Event listener untuk live preview real-time (termasuk perubahan dropdown)
     document.querySelectorAll('input, select, textarea').forEach(el => {
         el.addEventListener('input', updatePreview);
+        el.addEventListener('change', updatePreview);
     });
 
     function copyReport() {
